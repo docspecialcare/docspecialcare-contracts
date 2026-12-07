@@ -1,4 +1,4 @@
-use soroban_sdk::{testutils::Address as _, vec, Address, Env};
+use soroban_sdk::{vec, Address, Env};
 
 use super::*;
 use crate::{assert_care_err, CareError};
