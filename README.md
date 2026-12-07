@@ -22,6 +22,8 @@ Part of the DocSpecialCare project:
 
 ## Privacy model
 
+Full design and threat model across the contract, SDK and app: [design doc](https://github.com/docspecialcare/docspecialcare-sdk/blob/main/docs/design.md).
+
 **No plaintext medical data is stored on-chain.** Clinical content (consult notes, referral letters, lab orders and results, prescriptions) is encrypted in the browser and stored off-chain. For each record the contract stores only:
 
 - a record id and the sha-256 of the ciphertext, so anyone can check it was not altered;
@@ -34,13 +36,15 @@ Revoking access removes the account from the list, so clients stop serving it th
 
 ## Payments
 
-Fees are paid with Stellar Asset Contract tokens (native XLM, USDC, …) from an allow list the admin manages. Each provider sets their fee and token when they register. Every amount moves exactly once:
+Fees are paid with Stellar Asset Contract tokens (native XLM, USDC, …) from an allow list the admin manages. Each provider sets their fee and token when they register. Every amount leaves escrow at most once:
 
 | Flow | Into escrow | Out of escrow |
 |---|---|---|
 | Consultation | `book_consultation` (patient) | `complete_consultation` → provider, or `cancel_consultation` → patient |
 | Lab test | `pay_lab_order` (patient) | `submit_lab_result` → lab |
 | Prescription | `pay_prescription` (patient) | `dispense_prescription` → pharmacy |
+
+There is no refund yet for a paid lab test or prescription that is never delivered: those funds can only go to the lab or pharmacy. Tracked in [#1](https://github.com/docspecialcare/docspecialcare-contracts/issues/1) and [#2](https://github.com/docspecialcare/docspecialcare-contracts/issues/2).
 
 Cancellation rules: the provider can cancel at any time. The patient can cancel before the slot starts, or after a 24-hour no-show grace period. Every cancellation is a full refund. If the booking used a referral, the patient gets the referral back and can rebook with it.
 
