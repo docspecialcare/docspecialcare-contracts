@@ -55,10 +55,10 @@ Each function that changes state takes the account that acts as its first argume
 | Referrals | `refer_to_specialist`, `get_referral`, `referrals_for` |
 | Lab | `order_lab_test`, `pay_lab_order`, `submit_lab_result`, `get_lab_order`, `lab_orders_for` |
 | Prescriptions | `issue_prescription`, `assign_pharmacy`, `quote_prescription`, `pay_prescription`, `dispense_prescription`, `get_prescription`, `prescriptions_for` |
-| Records | `add_record`, `grant_access`, `revoke_access`, `get_record`, `can_access`, `records_for` |
+| Records | `add_record`, `grant_access`, `revoke_access`, `get_record`, `can_access`, `records_for`, `record_index_len` |
 | Info | `version`, `admin`, `auto_verify`, `is_token_allowed` |
 
-List views (`*_for`, `list_providers`) take `offset` and `limit`, with a maximum of 50 per page, and return newest first. Errors are typed: see [`errors.rs`](contracts/docspecialcare/src/errors.rs). Every state change publishes an event (see [`events.rs`](contracts/docspecialcare/src/events.rs)), and no event carries medical content.
+List views (`*_for`, `list_providers`) take `offset` and `limit`, with a maximum of 50 per page, and return newest first. `records_for` leaves out records whose access was revoked, so a page can be short or even empty before the end. To page through all of them, use `record_index_len` as the end. Errors are typed: see [`errors.rs`](contracts/docspecialcare/src/errors.rs). Every state change publishes an event (see [`events.rs`](contracts/docspecialcare/src/events.rs)), and no event carries medical content.
 
 Timestamps are unix seconds from the ledger.
 

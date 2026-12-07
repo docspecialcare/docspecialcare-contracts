@@ -189,6 +189,12 @@ impl DocSpecialCare {
         load(&env, &record_id).is_ok_and(|r| r.viewers.contains(&account))
     }
 
+    /// Number of entries in `account`'s record index (records it was ever
+    /// given), i.e. the end for paging through `records_for`.
+    pub fn record_index_len(env: Env, account: Address) -> u32 {
+        storage::record_index_len(&env, &account)
+    }
+
     /// Records `account` can currently view, newest first. Paging is over every
     /// record the account was ever given, so a page can hold fewer than `limit`.
     pub fn records_for(env: Env, account: Address, offset: u32, limit: u32) -> Vec<Record> {

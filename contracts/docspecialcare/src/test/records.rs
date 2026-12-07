@@ -30,6 +30,7 @@ fn patient_upload_and_sharing() {
     // granting again after a revoke works and does not duplicate the index
     w.c.grant_access(&w.patient, &id, &w.gp);
     assert_eq!(w.c.records_for(&w.gp, &0, &10).len(), 1);
+    assert_eq!(w.c.record_index_len(&w.gp), 1);
 }
 
 #[test]
