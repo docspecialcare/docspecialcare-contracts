@@ -127,6 +127,18 @@ gh attestation verify docspecialcare_v0.1.0.wasm -R docspecialcare/docspecialcar
 stellar contract info meta --wasm docspecialcare_v0.1.0.wasm   # source_repo, source_ref
 ```
 
+### Upgrading a deployment to a release
+
+`upgrade` keeps the contract address and all stored data. Newly uploaded code gets only the minimum lifetime, and the contract extends its code along with its instance on the next call, so the first user after an upgrade would pay the code's rent. Extend it once as the admin right after upgrading:
+
+```bash
+HASH=$(stellar contract upload --network testnet --source <admin> --wasm docspecialcare_v0.1.0.wasm)
+stellar contract invoke --network testnet --source <admin> --id <contract> -- upgrade --new_wasm_hash $HASH
+stellar contract extend --network testnet --source <admin> --wasm-hash $HASH --durability persistent --ledgers-to-extend 535679
+```
+
+The public testnet deployment `CDYT3P5MA5RR3Y32YKO7BV2BMDUWLED7HCHLVFZKCVJ3V2FEY554H5HH` runs the v0.1.0 release (code hash `1df184d8…de91cd`, the release's SHA-256).
+
 ## Roadmap
 
 See the [project roadmap](https://github.com/docspecialcare/.github/blob/main/ROADMAP.md) and the issues labelled `good first issue`.
