@@ -1,5 +1,7 @@
 # docspecialcare-contracts
 
+[![CI](https://github.com/docspecialcare/docspecialcare-contracts/actions/workflows/ci.yml/badge.svg)](https://github.com/docspecialcare/docspecialcare-contracts/actions/workflows/ci.yml) [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE) [![Live demo](https://img.shields.io/badge/demo-testnet-0f766e.svg)](https://docspecialcare-web.vercel.app) [![Stellar Wave](https://img.shields.io/badge/Drips-Stellar%20Wave-6b21a8.svg)](https://www.drips.network/wave/stellar)
+
 Soroban smart contract for **DocSpecialCare**, a care pathway on Stellar that runs from a GP visit to a specialist, a lab test and the pharmacy, with every payment held in escrow until the service is delivered.
 
 ```
@@ -115,6 +117,10 @@ Early development, **testnet only**. The contract has not been audited. Do not u
 ## Contributing
 
 See [CONTRIBUTING.md](CONTRIBUTING.md). Issues labelled `good first issue` are scoped for newcomers.
+
+## Roadmap
+
+See the [project roadmap](https://github.com/docspecialcare/.github/blob/main/ROADMAP.md) and the issues labelled `good first issue`.
 
 ## License
 

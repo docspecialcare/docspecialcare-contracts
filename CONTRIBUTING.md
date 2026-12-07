@@ -4,8 +4,11 @@ Thanks for helping build DocSpecialCare. This repo holds the Soroban contract. T
 
 ## Before you start
 
-1. Choose an open issue and comment that you'd like to take it. Wait until it's assigned before starting, so two people don't do the same work.
+1. **Get assigned first.** During a [Drips Wave](https://www.drips.network/wave/stellar), apply for the issue in the Drips Wave app; the maintainers assign one applicant there. Outside a Wave, comment on the issue to ask for it. Please don't open a PR for an issue that is assigned to someone else.
 2. If you want to make a change with no issue yet, open one first and describe the change. Interface changes affect the SDK and the web app, so they need agreement before code.
+3. **One issue per PR.** Link it with `Closes #<number>` and meet every item in the issue's acceptance criteria. Ask in the issue or in [Discussions](https://github.com/docspecialcare/docspecialcare-contracts/discussions) if anything is unclear; scope can be adjusted before you start.
+4. **Response times.** During a Wave we aim to answer applications, questions and reviews within 24 hours; otherwise within a few days.
+5. **AI tools** are fine, but you must have run, tested and understood everything you submit and be able to explain it in review. Untested or unexplained generated code will be closed (this is also a Drips Wave rule).
 
 ## Setup
 
