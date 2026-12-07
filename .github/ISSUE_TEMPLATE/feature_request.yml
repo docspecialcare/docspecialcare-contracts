@@ -1,0 +1,25 @@
+name: Feature request
+description: Propose a change to the contract's behaviour or interface.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: Who is affected (patient, clinician, lab, pharmacy, integrator) and what they can't do today.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed change
+      description: New or changed functions, storage, events and errors. Note anything that changes the interface the SDK and web app depend on.
+    validations:
+      required: true
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Privacy check
+      options:
+        - label: This change does not put plaintext medical data on-chain.
+          required: true

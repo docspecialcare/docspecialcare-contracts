@@ -1,0 +1,27 @@
+name: Bug report
+description: Something in the contract behaves differently from what the docs or tests say.
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: The call you made, the result you got, and what you expected instead.
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: How to reproduce
+      description: A failing unit test is ideal. Otherwise the exact `stellar contract invoke` commands, network and contract id.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Commit or contract id
+  - type: markdown
+    attributes:
+      value: |
+        **Security issue?** Please don't file it here. See SECURITY.md.
+        Never paste secret keys or real patient data into an issue.
