@@ -60,7 +60,7 @@ Each function that changes state takes the account that acts as its first argume
 | Records | `add_record`, `grant_access`, `revoke_access`, `get_record`, `can_access`, `records_for`, `record_index_len` |
 | Info | `version`, `admin`, `auto_verify`, `is_token_allowed` |
 
-List views (`*_for`, `list_providers`) take `offset` and `limit`, with a maximum of 50 per page, and return newest first. `records_for` leaves out records whose access was revoked, so a page can be short or even empty before the end. To page through all of them, use `record_index_len` as the end. Errors are typed: see [`errors.rs`](contracts/docspecialcare/src/errors.rs). Every state change publishes an event (see [`events.rs`](contracts/docspecialcare/src/events.rs)), and no event carries medical content.
+List views (`*_for`, `list_providers`) take `offset` and `limit`, with a maximum of 50 per page, and return newest first. `records_for` leaves out records whose access was revoked, so a page can be short or even empty before the end. To page through all of them, use `record_index_len` as the end. Errors are typed: see [`errors.rs`](contracts/docspecialcare/src/errors.rs). Consultation, referral, lab, prescription, provider and record-access changes publish events (see [`events.rs`](contracts/docspecialcare/src/events.rs)); admin configuration changes don't yet ([#9](https://github.com/docspecialcare/docspecialcare-contracts/issues/9)). No event carries medical content.
 
 Timestamps are unix seconds from the ledger.
 
@@ -117,6 +117,15 @@ Early development, **testnet only**. The contract has not been audited. Do not u
 ## Contributing
 
 See [CONTRIBUTING.md](CONTRIBUTING.md). Issues labelled `good first issue` are scoped for newcomers.
+
+## Releases
+
+Each tag `vX.Y.Z` runs [`release.yml`](.github/workflows/release.yml), which builds the wasm in CI and attaches `docspecialcare_vX.Y.Z.wasm`, its SHA-256 and a signed build-provenance attestation to the [GitHub release](https://github.com/docspecialcare/docspecialcare-contracts/releases). The wasm records its source repo and tag in its metadata. To verify a download:
+
+```bash
+gh attestation verify docspecialcare_v0.1.0.wasm -R docspecialcare/docspecialcare-contracts
+stellar contract info meta --wasm docspecialcare_v0.1.0.wasm   # source_repo, source_ref
+```
 
 ## Roadmap
 
